@@ -13,8 +13,25 @@
 <p align="center">
   <a href="https://lengchuang.papaclaoud.top"><img alt="LengChuang AI" src="https://img.shields.io/badge/LengChuang_AI-Live-6366F1?style=flat-square&logo=vercel&logoColor=white"></a>
   <a href="https://www.papaclaoud.top"><img alt="PapaNova AI" src="https://img.shields.io/badge/PapaNova-papaclaoud.top-24292F?style=flat-square&logo=googlechrome&logoColor=white"></a>
-  <a href="https://github.com/xaiojie"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-xaiojie-24292F?style=flat-square&logo=github&logoColor=white"></a>
   <img alt="Profile views" src="https://komarev.com/ghpvc/?username=xaiojie&style=flat-square&color=6f42c1&label=Profile+views">
+  <br>
+  <img alt="WeChat" src="https://img.shields.io/badge/WeChat-Mr__He004-07C160?style=flat-square&logo=wechat&logoColor=white">
+  <img alt="QQ" src="https://img.shields.io/badge/QQ-2296900700-12B7F5?style=flat-square&logo=qq&logoColor=white">
+  <a href="mailto:papaxiaopjie520@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-papaxiaopjie520%40gmail.com-D14836?style=flat-square&logo=gmail&logoColor=white"></a>
+</p>
+
+<!-- 部署完 live-status/worker 后，将下面两条路径替换为你的 Cloudflare Worker 地址：
+     https://xaiojie-live-status.<你的子域名>.workers.dev/badge?theme=dark
+     https://xaiojie-live-status.<你的子域名>.workers.dev/badge?theme=light -->
+<p align="center">
+  <a href="live-status/README.md">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/status-card.dark.svg">
+      <img width="420" alt="Live status from Mac" src="assets/status-card.light.svg">
+    </picture>
+  </a>
+  <br>
+  <sub>Live from my Mac &middot; <a href="live-status/README.md">how it's wired up</a></sub>
 </p>
 
 ---
