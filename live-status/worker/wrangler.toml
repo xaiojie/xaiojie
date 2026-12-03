@@ -4,5 +4,4 @@ compatibility_date = "2026-01-01"
 
 [[kv_namespaces]]
 binding = "STATUS_KV"
-# 运行 `npx wrangler kv namespace create STATUS_KV` 后把返回的 id 填到这里
-id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+id = "77106ae71506464dbc011686e4d391b0"

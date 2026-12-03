@@ -317,11 +317,11 @@ def main():
         elif sig != last_sig or (now - last_push_ts) >= args.heartbeat:
             try:
                 status, body = push_state(worker_url, token, payload)
-                print(f"[{time.strftime('%H:%M:%S')}] pushed ({status}): {payload['mode']} | {payload['title']}")
+                print(f"[{time.strftime('%H:%M:%S')}] pushed ({status}): {payload['mode']} | {payload['title']}", flush=True)
                 last_sig = sig
                 last_push_ts = now
             except (urllib.error.URLError, TimeoutError) as e:
-                print(f"[{time.strftime('%H:%M:%S')}] push failed: {e}", file=sys.stderr)
+                print(f"[{time.strftime('%H:%M:%S')}] push failed: {e}", file=sys.stderr, flush=True)
 
         if args.once:
             break

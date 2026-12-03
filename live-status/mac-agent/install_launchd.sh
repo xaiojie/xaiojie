@@ -10,13 +10,25 @@ if [[ -z "${STATUS_WORKER_URL:-}" || -z "${STATUS_PUSH_TOKEN:-}" ]]; then
 fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-COLLECTOR="${SCRIPT_DIR}/collector.py"
+SRC_COLLECTOR="${SCRIPT_DIR}/collector.py"
+INSTALL_DIR="${HOME}/.local/share/xaiojie-live-status"
+COLLECTOR="${INSTALL_DIR}/collector.py"
 WORKSPACE="${STATUS_WORKSPACE:-/Volumes/OS/Work/个人开发}"
 PLIST_PATH="${HOME}/Library/LaunchAgents/top.papaclaoud.live-status.plist"
 LOG_PATH="${HOME}/Library/Logs/xaiojie-live-status.log"
 
-mkdir -p "${HOME}/Library/LaunchAgents" "${HOME}/Library/Logs"
+mkdir -p "${HOME}/Library/LaunchAgents" "${HOME}/Library/Logs" "${INSTALL_DIR}"
+cp "${SRC_COLLECTOR}" "${COLLECTOR}"
 chmod +x "${COLLECTOR}"
+
+PROXY_XML=""
+if [[ -n "${https_proxy:-${HTTPS_PROXY:-}}" ]]; then
+  PROXY_VAL="${https_proxy:-${HTTPS_PROXY}}"
+  PROXY_XML="    <key>https_proxy</key>
+    <string>${PROXY_VAL}</string>
+    <key>http_proxy</key>
+    <string>${http_proxy:-${HTTP_PROXY:-${PROXY_VAL}}}</string>"
+fi
 
 cat > "${PLIST_PATH}" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
@@ -42,6 +54,7 @@ cat > "${PLIST_PATH}" <<EOF
     <string>${STATUS_PUSH_TOKEN}</string>
     <key>STATUS_WORKSPACE</key>
     <string>${WORKSPACE}</string>
+${PROXY_XML}
   </dict>
   <key>RunAtLoad</key>
   <true/>
@@ -55,8 +68,10 @@ cat > "${PLIST_PATH}" <<EOF
 </plist>
 EOF
 
+: > "${LOG_PATH}"
 launchctl unload "${PLIST_PATH}" >/dev/null 2>&1 || true
 launchctl load "${PLIST_PATH}"
 
 echo "Installed and started LaunchAgent: ${PLIST_PATH}"
+echo "Installed collector: ${COLLECTOR}"
 echo "Logs: ${LOG_PATH}"

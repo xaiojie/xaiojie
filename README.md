@@ -20,14 +20,11 @@
   <a href="mailto:papaxiaopjie520@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-papaxiaopjie520%40gmail.com-D14836?style=flat-square&logo=gmail&logoColor=white"></a>
 </p>
 
-<!-- 部署完 live-status/worker 后，将下面两条路径替换为你的 Cloudflare Worker 地址：
-     https://xaiojie-live-status.<你的子域名>.workers.dev/badge?theme=dark
-     https://xaiojie-live-status.<你的子域名>.workers.dev/badge?theme=light -->
 <p align="center">
   <a href="live-status/README.md">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/status-card.dark.svg">
-      <img width="420" alt="Live status from Mac" src="assets/status-card.light.svg">
+      <source media="(prefers-color-scheme: dark)" srcset="https://xaiojie-live-status.papaxiaopjie520.workers.dev/badge?theme=dark">
+      <img width="420" alt="Live status from Mac" src="https://xaiojie-live-status.papaxiaopjie520.workers.dev/badge?theme=light">
     </picture>
   </a>
   <br>
